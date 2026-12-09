@@ -1,0 +1,16 @@
+== V0: random 2x2 drive, quasienergy error vs w (10, 20, 40, 80) ==
+  order 1: errors [0.31 0.15 0.07 0.03]  slope -1.08
+  order 2: errors [0.07 0.02 0.01 0.  ]  slope -1.93
+  order 3: errors [5.32e-03 3.47e-04 2.58e-05 2.27e-06]  slope -3.73
+V0 FAIL
+== V1/V2: Bessel zeros, van Vleck (two-level frame) vs exact Floquet ==
+  n 0 R 0.02: half-gap vV 3.79494e-05 exact 3.79467e-05 (ratio 1.0001) | S* - j vV -1.16353e-04 exact -1.16352e-04 (ratio 1.0000)
+  n 0 R 0.05: half-gap vV 5.92959e-04 exact 5.92693e-04 (ratio 1.0004) | S* - j vV -7.27584e-04 exact -7.27284e-04 (ratio 1.0004)
+  n 0 R 0.10: half-gap vV 4.74367e-03 exact 4.73515e-03 (ratio 1.0018) | S* - j vV -2.91575e-03 exact -2.91051e-03 (ratio 1.0018)
+  n 1 R 0.02: half-gap vV 2.24685e-05 exact 2.24674e-05 (ratio 1.0000) | S* - j vV -8.87923e-05 exact -8.87879e-05 (ratio 1.0000)
+  n 1 R 0.05: half-gap vV 3.51070e-04 exact 3.50964e-04 (ratio 1.0003) | S* - j vV -5.55135e-04 exact -5.54991e-04 (ratio 1.0003)
+  n 1 R 0.10: half-gap vV 2.80856e-03 exact 2.80517e-03 (ratio 1.0012) | S* - j vV -2.22317e-03 exact -2.22051e-03 (ratio 1.0012)
+  n 2 R 0.02: half-gap vV 1.62878e-05 exact 1.62872e-05 (ratio 1.0000) | S* - j vV -7.63219e-05 exact -7.62699e-05 (ratio 1.0007)
+  n 2 R 0.05: half-gap vV 2.54497e-04 exact 2.54434e-04 (ratio 1.0002) | S* - j vV -4.77138e-04 exact -4.77042e-04 (ratio 1.0002)
+  n 2 R 0.10: half-gap vV 2.03598e-03 exact 2.03395e-03 (ratio 1.0010) | S* - j vV -1.91036e-03 exact -1.90852e-03 (ratio 1.0010)
+V1 PASS   V2 PASS

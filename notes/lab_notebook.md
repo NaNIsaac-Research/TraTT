@@ -6391,3 +6391,22 @@ Schrieffer–Wolff in the (a_k, b_m) Floquet space.
   min_δ is within 1 % of the exact Floquet half-gap (`e52_heff.exact`).
 - V2: the van Vleck zero S*_vV (off-diagonal = 0) satisfies |(S*_vV − j) / (S*_exact − j) − 1| ≤ 2 %
   for R ≤ 0.1.
+
+**Second prediction, result** (`explore/nb/e94c_vanvleck.py`, log `e94c_vanvleck.log`, 4 s).
+
+V0 (implementation on a random 2×2 drive, ω = 10–80): order-1 error slope −1.08 and order-2 slope
+−1.93, both within the rule. The order-3 slope is −3.73, so **V0 fails as written** (rule: 3 ± 0.3).
+The miss is on the steep side. The order-3 error falls faster than ω^{−3} (step-wise exponents 3.9,
+3.75, 3.5), while a wrong sign or factor in H3 would leave an ω^{−2} error. So the implementation is
+not in doubt. The rule should have said "at least k − 0.3".
+
+| n | R | half-gap, van Vleck / exact | S* − j, van Vleck / exact |
+|---|---|---|---|
+| 0 | 0.02 / 0.05 / 0.10 | 1.0001 / 1.0004 / 1.0018 | 1.0000 / 1.0004 / 1.0018 |
+| 1 | 0.02 / 0.05 / 0.10 | 1.0000 / 1.0003 / 1.0012 | 1.0000 / 1.0003 / 1.0012 |
+| 2 | 0.02 / 0.05 / 0.10 | 1.0000 / 1.0002 / 1.0010 | 1.0007 / 1.0002 / 1.0010 |
+
+**V1 PASSES** (all within 0.2 %). **V2 PASSES** (all within 0.1 %). The third-order expansion of the
+single 2×2 two-level system reproduces the Bessel-zero revival half-gap and the renormalised zero of
+Entries 45 and 52. The two derivations differ in basis and formulas and agree to 4 digits at R = 0.02.
+This is the proposal's machinery giving the known result. It is not a new result.
