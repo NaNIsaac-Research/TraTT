@@ -6505,3 +6505,35 @@ seed 9601: n ∈ {0, 1, 2, 3, −1, −2} × 3, the same draw ranges as Gate 1, 
 - Controls (a), (b), (c) as in Gate 1, under the same gate: each must fail at every point where it applies.
 - C2: S = first zero of J_n, n ∈ {1, 2, 3}, α ∈ {1.3, 2.6}, d₂ = −log10(max_t̃ |I − C2| / max_t̃ C2) at R = 1e-2, 3e-3,
   1e-3; pass if d₂ rises by ≥ 0.8 per decade at every point.
+
+**Gate 2 result** (`explore/nb/e95c_gate2.py`, log `e95c_gate2.log`, data `e95c_gate2_c1.json`; 39 s).
+- **C1 FAILS as written, at one point on one criterion.** At all 18 fresh points the digits rise by 0.94–1.07 per decade
+  (rule ≥ 0.8). The residual slope is 1.92–2.06 (rule 1.8–2.2). The floating-point floor is 6e-12–3e-10, below 0.1 max|E| at
+  every point. 17 of 18 meet max_t̃ |E|/(παR)² ≤ 0.2. The point n −1, S 0.596, α 0.969 reaches 0.224. Inference: the
+  (παR)² normalisation assumed the remainder carries α², and the kinematic part (R/2)²|…|² does not. That is
+  why the one miss is at the smallest α. This is an explanation, not a pass.
+- Controls (a) ×1.05, (b) tail dropped and (c) n = 0 unfilled ignored fail the gate at every point where they apply.
+- **C2 FAILS as written**: 2 of 6 points rise by ≥ 0.8 per decade.
+
+**C2 diagnosis, post hoc** (`e95d_c2diag.py`, log `e95d_c2diag.log`; not a certification). max_t̃ |I − C2| falls with
+slope 3.11–3.24 over R = 1e-2…3e-4 at all 6 points, and |I − C2|/R³ stays within 0.07–8. The normaliser max_t̃ C2,
+taken over 49 samples of a function that oscillates at q, jumps by up to ×20 between neighbouring R (e.g. 2.68 and
+0.14 in units of R²). That made d₂ non-monotonic. The metric was flawed a second time.
+
+**Blind second derivation.** A fresh-context agent got only the ODEs, the profile and the observable, with no
+access to this repository or the web. Its result is identical to C1 for n ≠ 0 and n = 0, and its Bessel-zero
+intensity equals C2 (same modulus; it writes the complex conjugate). It gives the same reason the front term
+drops out (a real multiple in quadrature with the leading amplitude). It adds a compact equivalent form,
+I = sin²(πα ∫_0^1 cos(φ(ζ) + ηζ − nq t̃) dζ) + O(R²), and the integral form
+Im G_n(x) = ∫_0^x [cos(S sin u + nu) − J_{−n}(S)] du for the Bessel sum. It checked these by its own direct
+integration: residual/(V/q)² bounded (0–2.3) for q = 100–2000, and residual ∝ q^{−3} at the J_1 zero. Two
+models agreeing is weak evidence. No disagreement was found.
+
+**Status of the claim (honest form).**
+- Certified by a gate fixed in advance: **no**. Gate 1 and Gate 2 both failed as written, the second time at one
+  of 18 points on the remainder bound, and C2 on a sampling-dependent normaliser.
+- Supported by: residual order 2 (C1) and 3 (C2) at 36 + 6 reserved points never used in a scan; perturbed
+  formulas failing at every point; two planted truths reproduced; and the blind derivation.
+- Not derived: the O(R²) term, and a bound on it. C3 (ramp) has not been run.
+- A third gate (remainder normalised by R², C2 by its absolute R³ residual, fresh seeds) is possible, but it was
+  written after two failures and would carry that history. The decision is left to the reviewer.

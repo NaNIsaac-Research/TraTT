@@ -1,0 +1,28 @@
+== gate 2, C1: d at R 1e-2, 3e-3, 1e-3, 3e-4, 1e-4 | rise/dec | slope | max E/(pi a R)^2 | floor ==
+  n +0 S 5.210 alpha 2.386 f 0.306: d [1.43 1.85 2.39 2.91 3.32] | 0.94 | 1.98 | 0.010 | 3e-11 | ok | a fails, c fails
+  n +0 S 2.130 alpha 2.011 f 0.154: d [1.06 1.62 1.99 2.5  3.01] | 0.98 | 1.93 | 0.050 | 3e-11 | ok | a fails, c fails
+  n +0 S 0.744 alpha 1.854 f 0.221: d [0.77 1.3  1.78 2.3  2.77] | 1.00 | 2.01 | 0.016 | 6e-12 | ok | a fails, c fails
+  n +1 S 2.074 alpha 3.532 f 0.863: d [0.88 1.5  2.05 2.45 2.9 ] | 1.01 | 2.06 | 0.042 | 2e-11 | ok | a fails, b fails
+  n +1 S 5.521 alpha 3.460 f 0.934: d [1.2  1.65 2.17 2.73 3.18] | 0.99 | 2.00 | 0.038 | 4e-11 | ok | a fails, b fails
+  n +1 S 2.762 alpha 1.740 f 0.446: d [1.42 2.07 2.53 2.93 3.46] | 1.02 | 1.97 | 0.069 | 3e-11 | ok | a fails, b fails
+  n +2 S 4.696 alpha 8.000 f 0.146: d [1.2  1.54 2.2  2.54 3.2 ] | 1.00 | 1.94 | 0.004 | 3e-10 | ok | a fails, b fails
+  n +2 S 3.485 alpha 3.162 f 0.808: d [1.66 2.11 2.51 3.1  3.66] | 1.00 | 1.93 | 0.013 | 1e-10 | ok | a fails, b fails
+  n +2 S 2.754 alpha 4.404 f 0.563: d [1.55 2.16 2.45 3.12 3.58] | 1.01 | 2.00 | 0.009 | 1e-10 | ok | a fails, b fails
+  n +3 S 2.844 alpha 2.855 f 0.205: d [1.55 2.1  2.57 3.06 3.49] | 0.97 | 2.04 | 0.017 | 5e-11 | ok | a fails, b fails
+  n +3 S 2.408 alpha 5.143 f 0.639: d [1.34 1.86 2.35 2.85 3.37] | 1.01 | 1.98 | 0.009 | 1e-10 | ok | a fails, b fails
+  n +3 S 5.307 alpha 6.449 f 0.745: d [1.34 1.83 2.58 3.08 3.47] | 1.07 | 2.02 | 0.003 | 3e-10 | ok | a fails, b fails
+  n -1 S 1.717 alpha 3.940 f 0.528: d [1.22 1.79 2.15 2.75 3.23] | 1.00 | 2.00 | 0.037 | 1e-10 | ok | a fails, b fails
+  n -1 S 4.009 alpha 8.000 f 0.658: d [0.68 1.41 1.68 2.42 2.68] | 1.00 | 2.02 | 0.014 | 1e-10 | ok | a fails, b fails
+  n -1 S 0.596 alpha 0.969 f 0.234: d [1.61 2.18 2.64 3.05 3.61] | 1.00 | 1.96 | 0.224 | 6e-12 | MISS | a fails, b fails
+  n -2 S 0.479 alpha 8.000 f 0.243: d [0.94 1.5  1.94 2.5  2.94] | 1.00 | 1.98 | 0.009 | 5e-11 | ok | a fails, b fails
+  n -2 S 0.871 alpha 8.000 f 0.730: d [0.46 1.   1.46 2.   2.46] | 1.00 | 1.99 | 0.026 | 1e-10 | ok | a fails, b fails
+  n -2 S 0.491 alpha 8.000 f 0.939: d [0.47 1.11 1.47 2.11 2.48] | 1.00 | 1.92 | 0.014 | 5e-11 | ok | a fails, b fails
+C1 gate 2 FAIL;  controls fail at every point: {'a': True, 'b': True, 'c': True}
+== gate 2, C2: d2 at R 1e-2, 3e-3, 1e-3 ==
+  n 1 alpha 1.3 f 0.121: d2 [1.83 2.5  2.  ] rise 0.17/dec MISS
+  n 1 alpha 2.6 f 0.136: d2 [1.51 2.09 1.75] rise 0.24/dec MISS
+  n 2 alpha 1.3 f 0.538: d2 [2.12 2.9  3.57] rise 1.45/dec ok
+  n 2 alpha 2.6 f 0.438: d2 [1.92 2.38 3.12] rise 1.19/dec ok
+  n 3 alpha 1.3 f 0.254: d2 [2.5  2.58 3.18] rise 0.67/dec MISS
+  n 3 alpha 2.6 f 0.245: d2 [2.17 2.66 2.85] rise 0.68/dec MISS
+C2 gate 2 FAIL
