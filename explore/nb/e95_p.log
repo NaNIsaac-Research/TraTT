@@ -1,0 +1,12 @@
+== P1: Pendelloesung, S = 0, eta = 0 ==
+  alpha 0.37 t 0.3: I 0.842273552964342  sin^2(pi alpha) 0.842273552964344  digits 14.7
+  alpha 0.37 t 0.8: I 0.842273552964343  sin^2(pi alpha) 0.842273552964344  digits 14.8
+  alpha 1.23 t 0.3: I 0.437333383217848  sin^2(pi alpha) 0.437333383217848  digits 16.0
+  alpha 1.23 t 0.8: I 0.437333383217848  sin^2(pi alpha) 0.437333383217848  digits 15.4
+  alpha 2.91 t 0.3: I 0.077836037248992  sin^2(pi alpha) 0.077836037248993  digits 15.3
+  alpha 2.91 t 0.8: I 0.077836037248991  sin^2(pi alpha) 0.077836037248993  digits 14.7
+== P2: Landau-Zener, phi' = beta (zeta - 1/2), Gamma = V^2 / beta = 0.1 ==
+  beta 1e+02 (half sweep 16 V): I 0.4126182500  LZ 0.4665119089  digits 1.27
+  beta 1e+03 (half sweep 50 V): I 0.4371828515  LZ 0.4665119089  digits 1.53
+  beta 1e+04 (half sweep 158 V): I 0.4628623532  LZ 0.4665119089  digits 2.44
+  beta 1e+05 (half sweep 500 V): I 0.4669688634  LZ 0.4665119089  digits 3.34

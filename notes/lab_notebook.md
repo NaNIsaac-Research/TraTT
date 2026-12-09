@@ -6476,3 +6476,32 @@ here: "not derived".
   per decade.
 - C3 (ramp, reported, not part of pass): rise 0.3, t̃ ∈ (0.35, 0.95), two points, R = 1e-2 and
   3e-3, exact by adaptive integration (e93 tools).
+
+**Gate 1 result** (`explore/nb/e95_gate.py p1 p2 c1 c2`, logs `e95_p.log`, `e95_c.log`, data `e95_c1.json`).
+- P1 Pendellösung: 14.7–16.0 digits (6 cases). P2 Landau–Zener: 1.27, 1.53, 2.44 and 3.34 digits at a half sweep of
+  16, 50, 158 and 500 V. The digits rise with the sweep, so both planted truths pass.
+- **C1 FAILS as written**: 4 of 18 reserved points meet "d rises ≥ 0.7/decade and d ≥ 2.5 at R = 1e-3". The single-t̃
+  digits are not monotonic in R at several points (e.g. n 2, S 5.043: 0.93, 2.25, 1.74).
+- Controls: (a) ×1.05, (b) tail dropped and (c) n = 0 with the unfilled layer ignored all fail at every counted point.
+  (a) is pinned at 1.3 digits (= −log10 0.05), as it should be.
+- Floquet cutoff K → K + 12 changes I by ≤ 2e-10 at R = 1e-4.
+- **C2 FAILS as written**: 3 of 6 rise by ≥ 0.7/decade; the others are non-monotonic (e.g. 3.08, 1.51, 2.97).
+
+**Diagnosis, post hoc** (`e95b_diag.py`, log `e95b_diag.log`; same 18 points, max over 49 values of t̃; this
+does not certify). max_t̃ |E|, E = I − sin²Θ_n − first-order term, scales with slope 1.94–2.14 over R = 1e-2…3e-4 at
+all 18 points, and max_t̃ |E|/(παR)² is constant over four decades at each point (0.00–0.07). The
+floating-point floor at R = 1e-4, probed by shifting t̃ by 1e-12, is 4e-13–2e-10, below every E. The miss
+comes from the gate's metric. At a single t̃ the first-order term passes near zero (sin 2Θ or Φ_n small, and
+q t̃ changes with R), so the relative error of the coefficient has no reason to fall monotonically. The
+design error is mine: a ratio taken at one t̃ instead of a trace norm.
+
+**Gate 2 (fixed now, after the diagnosis, before any run on these points).** Fresh reserved points,
+seed 9601: n ∈ {0, 1, 2, 3, −1, −2} × 3, the same draw ranges as Gate 1, and 49 values of t̃ in (0.02, 0.98).
+- d = −log10(max_t̃ |E| / max_t̃ |first-order term|) at R = 1e-2, 1e-3, 1e-4 (f fixed). C1 passes if, at every
+  point, d rises by ≥ 0.8 per decade, the slope of max_t̃ |E| over R = 1e-2…3e-4 is in [1.8, 2.2], and
+  max_t̃ |E|/(παR)² ≤ 0.2 at every R. The bound 0.2 is about three times the largest value seen in the
+  diagnosis. The diagnosis suggested it, so it is stated as such.
+- The floating-point floor (t̃ shift of 1e-12) is below 0.1 max_t̃ |E| at R = 1e-4.
+- Controls (a), (b), (c) as in Gate 1, under the same gate: each must fail at every point where it applies.
+- C2: S = first zero of J_n, n ∈ {1, 2, 3}, α ∈ {1.3, 2.6}, d₂ = −log10(max_t̃ |I − C2| / max_t̃ C2) at R = 1e-2, 3e-3,
+  1e-3; pass if d₂ rises by ≥ 0.8 per decade at every point.
