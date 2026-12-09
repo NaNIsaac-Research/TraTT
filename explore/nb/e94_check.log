@@ -1,0 +1,4 @@
+== solver check: Floquet + 2x2 vs rocking_cube (RK4) ==
+ alpha 0.9 aac 20.3 S 1.5 n 1: max |diff| 1.8e-07 (I = [0.05593 0.47046 0.96012])
+ alpha 3.6 aac 72.0 S 3.0 n 2: max |diff| 2.3e-06 (I = [0.49423 0.15327 0.96979])
+ alpha 1.0 aac 40.3 S 3.8317 n 1: max |diff| 4.4e-08 (I = [8.92581e-04 2.01902e-05 5.14302e-04])

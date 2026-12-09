@@ -1,0 +1,8 @@
+n 1 S 0.5: c(f=0) 0.068  min 0.068  median 0.760  max 0.994 at f 0.460  (triangle bound 1.051)
+n 1 S 1.0: c(f=0) 0.142  min 0.142  median 0.787  max 0.972 at f 0.430  (triangle bound 1.077)
+n 1 S 1.5: c(f=0) 0.215  min 0.215  median 0.784  max 0.926 at f 0.400  (triangle bound 1.077)
+n 1 S 3.0: c(f=0) 0.481  min 0.421  median 0.590  max 0.702 at f 0.670  (triangle bound 1.201)
+n 2 S 0.5: c(f=0) 0.165  min 0.165  median 0.478  max 0.558 at f 0.560  (triangle bound 0.652)
+n 2 S 1.0: c(f=0) 0.318  min 0.318  median 0.577  max 0.613 at f 0.370  (triangle bound 0.762)
+n 2 S 1.5: c(f=0) 0.447  min 0.447  median 0.623  max 0.658 at f 0.700  (triangle bound 0.820)
+n 2 S 3.0: c(f=0) 0.602  min 0.442  median 0.611  max 0.655 at f 0.135  (triangle bound 0.844)

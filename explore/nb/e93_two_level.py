@@ -19,6 +19,7 @@ Checks, each at random parameters against tratt.core (fixed-step RK4):
 Usage: python e93_two_level.py   (about 1 min on one core)
 """
 
+import itertools
 import sys
 from math import factorial
 from pathlib import Path
@@ -29,8 +30,9 @@ from scipy.special import jv
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "src"))
-from tratt.core import solve_bragg, solve_laue  # noqa: E402
-from tratt.drive import Drive  # noqa: E402
+
+from tratt.core import solve_bragg, solve_laue
+from tratt.drive import Drive
 
 RTOL, ATOL = 1e-11, 1e-13
 
@@ -68,7 +70,7 @@ def integrate(rhs, y0, z0, z1, cuts, max_step):
     if z1 < z0:
         grid = [z0, *sorted((c for c in cuts if z1 < c < z0), reverse=True), z1]
     y = np.asarray(y0, dtype=complex)
-    for a, b in zip(grid[:-1], grid[1:], strict=True):
+    for a, b in itertools.pairwise(grid):
         sol = solve_ivp(rhs, (a, b), y, method="DOP853", rtol=RTOL, atol=ATOL, max_step=max_step)
         y = sol.y[:, -1]
     return y
@@ -213,7 +215,9 @@ def main():
         alpha, aac = 1.0, 10.0
         ds = -np.pi * alpha * (alpha / aac) * B_closed(n, S)
         print(f"  n {n} S {S}: delta* = -pi alpha R B_n = {ds:+.5f}   (Entry 52 exact {dex:+.5f})")
-    print(f"  B_1(j_11) = {B_closed(1, 3.8317059702):.1e},  B_1(j_01) = {B_closed(1, 2.4048255577):.1e}")
+    print(
+        f"  B_1(j_11) = {B_closed(1, 3.8317059702):.1e},  B_1(j_01) = {B_closed(1, 2.4048255577):.1e}"
+    )
 
 
 if __name__ == "__main__":

@@ -6289,3 +6289,90 @@ At a Bessel zero (θ = 0) the first order is the first Born term, I = (R/2)²|�
   f ∈ {0, 0.3}, R near {0.0125, 0.025, 0.05}, 239 values of t̃ in (0, 1).
 - Exact solver: Floquet (exact for the uniform wave) on [0, t̃], then the closed-form 2×2 Laue
   matrix on [t̃, 1]; spot checks against RK4 TT are printed first.
+
+**Run** (`explore/nb/e94_front_kick.py check t1 t3 t4`, logs `e94_check.log`,
+`e94_front_kick.log`, data `e94_t1.json`, `e94_t3.json`; 1 min 46 s; after the run one
+variable was renamed for the linter, the spot check was rerun and gave the same digits).
+Solver spot check: Floquet + 2×2 against RK4 TT, max |ΔI| 2e-6 at three points.
+
+**T1, T2** (16 cases × 3 values of R; c = max_t̃ |I − sin²| / R):
+
+| n | S | α_n | f | c exact / c predicted at R ≈ 0.0125 | at R ≈ 0.025 | at R ≈ 0.05 | residual slope | error slope |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 1.5 | 0.5 | 0 | 0.216 / 0.211 (1.02) | 1.01 | 1.07 | 1.99 | 1.05 |
+| 1 | 1.5 | 0.5 | 0.3 | 0.862 / 0.857 (1.01) | 1.01 | 1.02 | 2.02 | 1.01 |
+| 1 | 1.5 | 2 | 0 | 0.236 / 0.214 (1.10) | 1.11 | 1.60 | 1.99 | **1.27** |
+| 1 | 1.5 | 2 | 0.3 | 0.870 / 0.862 (1.01) | 1.03 | 1.05 | 2.00 | 1.02 |
+| 1 | 3 | 0.5 | 0 | 0.482 / 0.479 (1.01) | 1.04 | 1.08 | 1.99 | 1.05 |
+| 1 | 3 | 0.5 | 0.3 | 0.679 / 0.667 (1.02) | 1.02 | 1.05 | 2.03 | 1.05 |
+| 1 | 3 | 2 | 0 | 0.501 / 0.481 (1.04) | 1.02 | 1.18 | 1.77 | 1.09 |
+| 1 | 3 | 2 | 0.3 | 0.713 / 0.693 (1.03) | 1.07 | 1.04 | 2.02 | 0.97 |
+| 2 | 1.5 | 0.5 | 0 | 0.463 / 0.446 (1.04) | 1.11 | 1.17 | 2.00 | 1.08 |
+| 2 | 1.5 | 0.5 | 0.3 | 0.624 / 0.628 (0.99) | 0.99 | 0.98 | 1.99 | 1.00 |
+| 2 | 1.5 | 2 | 0 | 0.493 / 0.439 (**1.12**) | 1.19 | 1.60 | 2.01 | 1.14 |
+| 2 | 1.5 | 2 | 0.3 | 0.660 / 0.632 (1.04) | 1.18 | 1.35 | 2.00 | 1.19 |
+| 2 | 3 | 0.5 | 0 | 0.597 / 0.596 (1.00) | 1.00 | 1.02 | 1.99 | 0.98 |
+| 2 | 3 | 0.5 | 0.3 | 0.502 / 0.501 (1.00) | 1.00 | 1.02 | 1.99 | 1.00 |
+| 2 | 3 | 2 | 0 | 0.605 / 0.598 (1.01) | 1.02 | 1.03 | 2.03 | 1.01 |
+| 2 | 3 | 2 | 0.3 | 0.506 / 0.500 (1.01) | 1.04 | 1.07 | 2.02 | 1.05 |
+
+**T1 FAILS** as written: 15 of 16 within 10 %; (n 2, S 1.5, α_n 2, f 0) is 1.12. **T2 FAILS** as
+written: the residual slope is 1.77–2.03 in all 16 cases (≥ 1.7 holds), but the error slope is
+0.97–1.19 in 15 cases and 1.27 in (n 1, S 1.5, α_n 2, f 0). **The pre-registered rule therefore
+fails.** Both misses are integer-α_ac cases with α_n = 2. There the first-order coefficient is
+reduced by the cancellation described above, so the R² remainder, which grows with α_n, is a
+larger share at R = 0.0125 (residual 8e-4 against a first-order 5e-3).
+
+**T3 PASSES.** Entry 26 grid, exact / predicted max error:
+
+| α_1 \ x | 0.0125 | 0.0223 | 0.0397 | 0.0707 | 0.126 | 0.2245 | 0.4 |
+|---|---|---|---|---|---|---|---|
+| 0.25 | 0.007/0.007 | 0.009/0.009 | 0.033/0.033 | 0.062/0.063 | 0.113/0.109 | 0.050/0.048 | 0.206/0.183 |
+| 0.40 | 0.005/0.005 | 0.006/0.007 | 0.012/0.013 | 0.023/0.020 | 0.110/0.113 | 0.155/0.133 | 0.178/0.278 |
+| 0.63 | 0.010/0.009 | 0.019/0.019 | 0.035/0.035 | 0.015/0.018 | 0.030/0.032 | 0.105/0.054 | 0.159/0.237 |
+| 1.00 | 0.011/0.011 | 0.018/0.018 | 0.026/0.023 | 0.062/0.063 | 0.105/0.090 | 0.119/0.051 | 0.354/0.354 |
+| 1.59 | 0.011/0.011 | 0.017/0.017 | 0.032/0.033 | 0.055/0.040 | 0.112/0.115 | 0.176/0.199 | 0.358/0.171 |
+| 2.52 | 0.008/0.008 | 0.015/0.016 | 0.025/0.026 | 0.027/0.033 | 0.053/0.070 | 0.193/0.100 | 0.359/0.340 |
+| 4.00 | 0.011/0.011 | 0.010/0.009 | 0.030/0.035 | 0.063/0.064 | 0.095/0.045 | 0.179/0.064 | 0.397/0.126 |
+
+Every cell with x ≤ 0.04 is within 20 %, most within 5 %. The prediction also follows the cell-to-cell
+scatter, which Entry 26 put down to near-integer α_ac (for example α_1 0.25, x 0.2245: 0.050 / 0.048). The
+median of max error / x over the 49 cells is 0.76 exact (range 0.21–0.99) and 0.63 predicted. At
+x ≥ 0.13 the first order is not enough, as expected.
+
+**T4 PASSES.** At the Bessel zero, max_t̃ I exact / predicted is 0.987 and 0.981 (n = 1, R 0.0125 and 0.025)
+and 1.006 and 1.020 (n = 2). The whole trace agrees to 2–5 % of its maximum. Entry 25's ripple is the first Born
+amplitude of the off-resonant orders, (R/2)² |…|², with no fit.
+
+**Where "0.9" sits (post hoc, `e94b_envelope.py`, log `e94b_envelope.log`, not under the rule).** With
+f = frac(nα_ac) the predicted coefficient is c(f) = ½ max_x |Σ_{p≠−n} J_p sin((p+n)x)/(p+n) − sin(nx − 2πf)/n|:
+
+| n | S | c at integer α_ac | median over f | max over f |
+|---|---|---|---|---|
+| 1 | 0.5 | 0.07 | 0.76 | 0.99 |
+| 1 | 1.5 | 0.21 | 0.78 | 0.93 |
+| 1 | 3.0 | 0.48 | 0.59 | 0.70 |
+| 2 | 1.5 | 0.45 | 0.62 | 0.66 |
+| 2 | 3.0 | 0.60 | 0.61 | 0.66 |
+
+The "0.9" of Entry 26 is close to the upper envelope for n = 1, S = 1.5 (0.93R at f ≈ 0.4). The coefficient is
+not a constant. It depends on frac(nα_ac), S and n, and is smallest at integer α_ac.
+
+**Reading.**
+- Facts: the error of the independent-satellite law at the satellite centre is first order in R,
+  with slope 0.97–1.27 in all 16 cases. After the derived first-order term is subtracted, what is
+  left is second order (slope 1.77–2.03). The derived term reproduces the Entry 26 map for x ≤ 0.04
+  cell by cell, and Entry 25's Bessel-zero ripple with no fit.
+- The proposal's identification ("0.9 R is the second-order Magnus term") is **wrong in kind**.
+  The coefficient comes from the first-order kick (micromotion) at the entrance surface, with the
+  acoustic phase, and from the off-resonant tail written behind the front. The second-order
+  (Bloch–Siegert-type) term is the shift δ* and enters only at O(R²).
+- The pre-registered rule failed on 2 of 32 checks, both where the first-order coefficient nearly
+  cancels. A rule that compared the residual with R² rather than the coefficient with 10 % would
+  have passed. That rule is written only now, so it does not count.
+- Limits: Laue, no absorption, step front, satellite centre, t̃ ≤ 1. Bragg and the ramp were not
+  tested. The O(R²) term was not derived.
+
+**Class.** Pre-registered test, rule failed as written (T1, T2), with T3 and T4 passing. The
+first-order formula and the envelope are new in this notebook. Whether they are new in the
+literature is Entry 95's question.

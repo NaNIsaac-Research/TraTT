@@ -44,9 +44,9 @@ from scipy.special import jn_zeros, jv
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "src"))
-from tratt.cube import rocking_cube  # noqa: E402
-from tratt.drive import Drive  # noqa: E402
-from tratt.floquet import FloquetLaue, auto_K  # noqa: E402
+from tratt.cube import rocking_cube
+from tratt.drive import Drive
+from tratt.floquet import FloquetLaue, auto_K
 
 PMAX = 60
 
@@ -108,23 +108,38 @@ def t1():
                     for Rt in (0.0125, 0.025, 0.05):
                         aac = np.floor(alpha / Rt) + f
                         R = alpha / aac
-                        I = exact_centre(alpha, aac, S, n, times)
+                        inten = exact_centre(alpha, aac, S, n, times)
                         s2, d1 = first_order(alpha, aac, S, n, times)
-                        ce = np.max(np.abs(I - s2)) / R
+                        ce = np.max(np.abs(inten - s2)) / R
                         cp = np.max(np.abs(d1)) / R
-                        rr = np.max(np.abs(I - s2 - d1))
+                        rr = np.max(np.abs(inten - s2 - d1))
                         Rs.append(R)
                         res.append(rr)
                         err.append(ce * R)
                         line.append(f"R {R:.4f}: {ce:.3f} {cp:.3f} {ce / cp:.3f} {rr:.1e}")
-                        rows.append(dict(n=n, S=S, alpha_n=an, f=f, R=R, aac=aac, c_exact=ce,
-                                         c_pred=cp, residual=rr))
+                        rows.append(
+                            {
+                                "n": n,
+                                "S": S,
+                                "alpha_n": an,
+                                "f": f,
+                                "R": R,
+                                "aac": aac,
+                                "c_exact": ce,
+                                "c_pred": cp,
+                                "residual": rr,
+                            }
+                        )
                     ratio0 = rows[-3]["c_exact"] / rows[-3]["c_pred"]
                     s_res, s_err = slope(Rs, res), slope(Rs, err)
                     ok1 &= 0.9 <= ratio0 <= 1.1
                     ok2 &= s_res >= 1.7 and 0.8 <= s_err <= 1.2
-                    print(f" {n} {S} {an} {f} | " + " | ".join(line)
-                          + f" | residual {s_res:.2f}, error {s_err:.2f}", flush=True)
+                    print(
+                        f" {n} {S} {an} {f} | "
+                        + " | ".join(line)
+                        + f" | residual {s_res:.2f}, error {s_err:.2f}",
+                        flush=True,
+                    )
     print(f"T1 {'PASS' if ok1 else 'FAIL'}   T2 {'PASS' if ok2 else 'FAIL'}")
     (HERE / "e94_t1.json").write_text(json.dumps(rows, indent=1))
     return ok1, ok2
@@ -145,10 +160,10 @@ def t3():
         line = []
         for x in xs:
             aac = alpha / x
-            I = exact_centre(alpha, aac, S, n, times)
+            inten = exact_centre(alpha, aac, S, n, times)
             s2, d1 = first_order(alpha, aac, S, n, times)
-            e, p = np.max(np.abs(I - s2)), np.max(np.abs(d1))
-            cells.append(dict(alpha_1=y, x=x, aac=aac, exact=e, pred=p))
+            e, p = np.max(np.abs(inten - s2)), np.max(np.abs(d1))
+            cells.append({"alpha_1": y, "x": x, "aac": aac, "exact": e, "pred": p})
             if x <= 0.04:
                 ok &= 0.8 <= e / p <= 1.25
             line.append(f"{e:.3f}/{p:.3f}")
@@ -156,8 +171,10 @@ def t3():
     c = np.array([cl["exact"] / cl["x"] for cl in cells])
     cp = np.array([cl["pred"] / cl["x"] for cl in cells])
     print(f" columns x = {np.array2string(xs, precision=4)}")
-    print(f" median max-error / x: exact {np.median(c):.2f} (range {c.min():.2f}-{c.max():.2f}); "
-          f"predicted {np.median(cp):.2f} (range {cp.min():.2f}-{cp.max():.2f})")
+    print(
+        f" median max-error / x: exact {np.median(c):.2f} (range {c.min():.2f}-{c.max():.2f}); "
+        f"predicted {np.median(cp):.2f} (range {cp.min():.2f}-{cp.max():.2f})"
+    )
     print(f"T3 {'PASS' if ok else 'FAIL'}")
     (HERE / "e94_t3.json").write_text(json.dumps(cells, indent=1))
     return ok
@@ -170,14 +187,17 @@ def t4():
     for n in (1, 2):
         j = jn_zeros(n, 1)[0]
         for alpha, aac in ((1.0, 80.3), (1.0, 40.3), (1.0, 20.3), (2.0, 40.3)):
-            I = exact_centre(alpha, aac, j, n, times)
+            inten = exact_centre(alpha, aac, j, n, times)
             p = zero_ripple(alpha, aac, j, n, times)
-            r = np.max(I) / np.max(p)
-            dev = np.max(np.abs(I - p)) / np.max(p)
+            r = np.max(inten) / np.max(p)
+            dev = np.max(np.abs(inten - p)) / np.max(p)
             if alpha / aac <= 0.026:
                 ok &= abs(r - 1) <= 0.1
-            print(f" n {n} S {j:.4f} alpha {alpha} aac {aac} R {alpha / aac:.4f}: max I {np.max(I):.3e} "
-                  f"pred {np.max(p):.3e} ratio {r:.4f}  max|I - pred| / max pred {dev:.3f}", flush=True)
+            print(
+                f" n {n} S {j:.4f} alpha {alpha} aac {aac} R {alpha / aac:.4f}: max I {np.max(inten):.3e} "
+                f"pred {np.max(p):.3e} ratio {r:.4f}  max|I - pred| / max pred {dev:.3f}",
+                flush=True,
+            )
     print(f"T4 {'PASS' if ok else 'FAIL'}")
     return ok
 
@@ -191,8 +211,11 @@ def check():
         nz = 40 * int((abs(n) + S + 1) * aac)
         I_rk = rocking_cube(alpha, d, np.array([n * d.q]), times, n_z=nz)[:, 0]
         I_ex = exact_centre(alpha, aac, S, n, times)
-        print(f" alpha {alpha} aac {aac} S {S} n {n}: max |diff| {np.max(np.abs(I_rk - I_ex)):.1e} "
-              f"(I = {np.array2string(I_ex, precision=5)})", flush=True)
+        print(
+            f" alpha {alpha} aac {aac} S {S} n {n}: max |diff| {np.max(np.abs(I_rk - I_ex)):.1e} "
+            f"(I = {np.array2string(I_ex, precision=5)})",
+            flush=True,
+        )
 
 
 if __name__ == "__main__":
