@@ -6410,3 +6410,69 @@ not in doubt. The rule should have said "at least k − 0.3".
 single 2×2 two-level system reproduces the Bessel-zero revival half-gap and the renormalised zero of
 Entries 45 and 52. The two derivations differ in basis and formulas and agree to 4 digits at R = 0.02.
 This is the proposal's machinery giving the known result. It is not a new result.
+
+---
+
+## 2026-12-09 — Entry 95: the first-order formation law as a stated claim, certified on reserved points
+
+**Why.** Entries 93–94 found the first-order correction by reading the Entry 26 scan, and T3 then
+"confirmed" it on the same scan. A scan that suggested a formula cannot certify it. This entry
+follows the task's method: claim first, a known exact result reproduced first with the same tools,
+n = 0, 1, 2 then general n, and a gate on points never used before. The gate counts digits, the digits
+must rise under refinement, and a perturbed formula must fail. A blind second derivation and a
+second literature pass follow. Entries 93–94 stay as the exploration record. Their T3 is demoted:
+it suggested the formula and does not certify it.
+
+**Claim (written before this entry's derivation check and runs).** Laue two-beam TT, real α > 0,
+no absorption. Phase φ(ζ) = S sin(q(ζ − t̃)) for 0 ≤ ζ < t̃ and φ = 0 for t̃ ≤ ζ ≤ 1 (step front,
+0 ≤ t̃ ≤ 1). Deviation η = nq, n ∈ ℤ. Define
+
+    Θ_n = πα J_{−n}(S) t̃            (n ≠ 0),      Θ_0 = πα (J_0(S) t̃ + 1 − t̃),
+    Φ_n(t̃) = Σ_{p≠−n} J_p(S) sin((p+n) q t̃)/(p+n) − (1 − δ_{n0}) sin(nq(t̃ − 1))/n.
+
+Then, as q → ∞ at fixed α, S, n, t̃ (any value of e^{inq}):
+
+    |D_h(1)|² = sin²Θ_n + (πα/q) sin(2Θ_n) Φ_n(t̃) + O(q^{−2}).                       (C1)
+
+At J_{−n}(S) = 0 (n ≠ 0) the first-order term vanishes and
+
+    |D_h(1)|² = (πα/q)² |e^{inq(1−t̃)}/n − 1/n + A_n − Σ_{p≠−n} J_p(S) e^{−i(p+n)qt̃}/(p+n)|² + O(q^{−3}),
+    A_n = Σ_{p≠−n} J_p(S)/(p+n).                                                           (C2)
+
+Corollary (ramp, C1 smooth envelope of length rise < t̃): C1 holds with Θ_n replaced by the signed
+pulse area πα ∫_0^1 J_{−n}(S A(t̃ − ζ)) dζ (J_0(0) = 1 beyond the front for n = 0, 0 for n ≠ 0). Φ_n is
+unchanged.                                                                                      (C3)
+
+**Must not assume.** That α_ac is an integer (e^{inq} = 1). That the acoustic phase is averaged:
+the claim is for one phase, the stroboscopic observable. That J_{−n}(S) ≠ 0. That t̃ is away from
+0 or 1. That the front kick contributes nothing: it must be shown to drop out, not dropped. That the
+Bessel sums may be cut without a bound: |p| ≤ 60 is used, and Σ_{|p|>60} |J_p(S)| < 1e-40 for S ≤ 8.
+Absorption, Bragg, n beyond ±3 and S > 8 are outside the claim.
+
+**Derivation status.** n ≠ 0 was derived in Entry 94. n = 0 is derived here: the unfilled depth is
+resonant at η = 0, so both layers are rotations about the same axis, Θ_0 adds the two angles, and
+the boundary terms are at ζ = 0 and t̃⁻ only. The t̃⁻ term contributes −A_0 cos(θ_1 − θ_2), which is
+real and drops out of the intensity. What remains is −(R/2) sin 2Θ_0 Im κ with
+κ = Σ_{p≠0} J_p e^{−ipqt̃}/p, i.e. the n = 0 member of C1. C3 is "derived, not yet checked". General
+n: the boundary-term argument does not depend on n. The O(q^{−2}) remainder has no closed bound
+here: "not derived".
+
+**Gate (fixed before the runs).**
+- Planted truths, same tools: (P1) Pendellösung, S = 0: the exact solver gives sin²(πα), digits
+  reported. (P2) Landau–Zener: a static constant strain gradient (φ' = βζ + η0, crossing inside the
+  slab) gives |D_h(1)|² → 1 − exp(−2π(πα)²/β). Digits are reported against the sweep length, and
+  they must rise as the sweep lengthens.
+- Reserved points (seed 9501, never used in a scan): n ∈ {0, 1, 2, 3, −1, −2} × 3 random draws of
+  (S ∈ [0.3, 6], α|J_{−n}| or α ∈ [0.2, 2.5], t̃ ∈ (0.05, 0.98), f = frac(α_ac) ∈ (0, 1)), at R = 1e-2,
+  1e-3 and 1e-4 with f held fixed. Digits d = −log10 |(I − sin²Θ)/(first-order term) − 1|.
+- Pass for C1: at every reserved point d rises by ≥ 0.7 per decade of R, and d ≥ 2.5 at R = 1e-3
+  where the first-order term exceeds 1e-6. (A point where the first-order term is below 1e-6 is
+  reported, not counted.)
+- Solver refinement: the Floquet cutoff K → K + 6 changes I by < 1e-12 at R = 1e-4.
+- Controls that must fail the same gate: (a) the first-order coefficient × 1.05; (b) the tail term
+  −sin(nq(t̃ − 1))/n dropped; (c) Θ_0 = πα J_0 t̃ for n = 0 (the unfilled layer ignored).
+- Second observable, C2: at S = the first zero of J_n for n = 1, 2, 3, with α ∈ {0.7, 1.9} and
+  t̃ random, the ratio I/C2 is within 10^{−d} of 1 with d ≥ 1.5 at R = 1e-2, and d rises by ≥ 0.7
+  per decade.
+- C3 (ramp, reported, not part of pass): rise 0.3, t̃ ∈ (0.35, 0.95), two points, R = 1e-2 and
+  3e-3, exact by adaptive integration (e93 tools).
