@@ -1,0 +1,37 @@
+== A  Laue: TT (RK4, n_z = 40000) vs gauge two-level system (DOP853, rtol 1e-11) ==
+  alpha 2.959+0.000j S 2.173 aac 4.215 rise 0.0 t 0.637 eta/q +0.979: |Dh| 0.361578  |diff| 4.0e-09
+  alpha 0.359+0.000j S 3.888 aac 4.083 rise 0.3 t 1.082 eta/q -2.803: |Dh| 0.128786  |diff| 3.9e-12
+  alpha 2.937+0.000j S 3.998 aac 2.047 rise 0.0 t 0.987 eta/q +2.113: |Dh| 0.710822  |diff| 2.6e-09
+  alpha 2.819+0.000j S 0.948 aac 2.344 rise 0.3 t 1.310 eta/q -2.728: |Dh| 0.343490  |diff| 6.2e-12
+  alpha 0.743+0.000j S 3.210 aac 2.879 rise 0.0 t 1.354 eta/q +2.933: |Dh| 0.732959  |diff| 1.1e-11
+  alpha 1.829+0.000j S 1.255 aac 2.081 rise 0.3 t 0.594 eta/q -1.979: |Dh| 0.600061  |diff| 2.7e-12
+  alpha 2.155+0.000j S 3.151 aac 5.235 rise 0.0 t 0.573 eta/q +1.754: |Dh| 0.150222  |diff| 1.5e-08
+  alpha 1.001+0.000j S 3.012 aac 4.605 rise 0.3 t 1.078 eta/q +1.264: |Dh| 0.347348  |diff| 1.7e-12
+  alpha 2.342+0.000j S 0.016 aac 1.387 rise 0.0 t 0.654 eta/q -2.416: |Dh| 0.158781  |diff| 4.5e-11
+  alpha 2.416+0.121j S 3.213 aac 5.200 rise 0.3 t 0.182 eta/q -1.423: |Dh| 0.207855  |diff| 2.6e-13
+  max |diff| = 1.5e-08
+
+== B  Bragg: solve_bragg vs gauge Riccati and vs transfer matrix; U(1,1) ==
+  alpha 0.248 S 2.072 aac 2.261 rise 0.0 t 0.980 eta/q +1.374 kappa 0.00 kappa_h 0.00: |R| 0.060763 Riccati 1.9e-10  matrix 1.9e-10  |M^+ sz M - sz|, ||det|-1| 2.3e-12
+  alpha 0.629 S 2.675 aac 1.881 rise 0.3 t 0.062 eta/q -0.261 kappa 0.00 kappa_h 0.00: |R| 0.928897 Riccati 4.8e-15  matrix 5.7e-15  |M^+ sz M - sz|, ||det|-1| 3.8e-15
+  alpha 1.442 S 1.925 aac 1.938 rise 0.0 t 1.083 eta/q +1.430 kappa 0.00 kappa_h 0.00: |R| 0.942304 Riccati 5.1e-13  matrix 1.9e-12  |M^+ sz M - sz|, ||det|-1| 1.2e-11
+  alpha 0.402 S 1.275 aac 3.811 rise 0.3 t 0.595 eta/q -1.634 kappa 0.00 kappa_h 0.00: |R| 0.078475 Riccati 3.2e-13  matrix 3.9e-13  |M^+ sz M - sz|, ||det|-1| 4.6e-12
+  alpha 0.514 S 0.788 aac 2.504 rise 0.0 t 0.163 eta/q -1.745 kappa 0.00 kappa_h 0.00: |R| 0.150103 Riccati 3.4e-11  matrix 4.0e-11  |M^+ sz M - sz|, ||det|-1| 6.2e-12
+  alpha 0.961 S 2.831 aac 4.511 rise 0.3 t 0.856 eta/q -0.323 kappa 0.00 kappa_h 0.00: |R| 0.659731 Riccati 5.7e-13  matrix 4.8e-13  |M^+ sz M - sz|, ||det|-1| 3.0e-13
+  alpha 0.502 S 1.212 aac 5.478 rise 0.0 t 0.262 eta/q -0.531 kappa 1.05 kappa_h 0.08: |R| 0.067122 Riccati 3.5e-10
+  alpha 1.598 S 1.743 aac 3.445 rise 0.3 t 0.165 eta/q +0.409 kappa 0.80 kappa_h 0.88: |R| 0.770261 Riccati 2.4e-15
+  alpha 0.215 S 1.284 aac 5.375 rise 0.0 t 1.117 eta/q -1.331 kappa 1.10 kappa_h 0.72: |R| 0.028426 Riccati 2.6e-13
+  alpha 1.710 S 1.343 aac 5.141 rise 0.3 t 0.931 eta/q +0.163 kappa 1.82 kappa_h 0.14: |R| 0.620150 Riccati 6.9e-14
+  max: Riccati 3.5e-10, matrix 1.9e-10, U(1,1) 1.2e-11
+
+== C  Laue transfer matrix: unitary, |det| = 1 (U(2)) ==
+  max deviation over 5 random cases 7.4e-12
+
+== D  B_n(S): direct sum vs closed form ==
+  max |sum - closed| over n = +-1..4, 4 random S each: 2.2e-16
+  B_1 = 2 J_0 J_1 / S;  B_2 = 4 J_2 (J_0 / S^2 + J_1 / S)
+  n 1 S 1.5: delta* = -pi alpha R B_n = -0.11962   (Entry 52 exact -0.11953)
+  n 1 S 3.0: delta* = -pi alpha R B_n = +0.01847   (Entry 52 exact +0.01856)
+  n 2 S 2.5: delta* = -pi alpha R B_n = -0.10712   (Entry 52 exact -0.10716)
+  n 2 S 4.5: delta* = -pi alpha R B_n = +0.01839   (Entry 52 exact +0.01841)
+  B_1(j_11) = -6.4e-13,  B_1(j_01) = -9.5e-13

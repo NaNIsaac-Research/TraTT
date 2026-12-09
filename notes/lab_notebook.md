@@ -6145,3 +6145,147 @@ through a period-metric artefact), with w_n = 0.43, 0.99, 0.62, 0.99 µrad at Si
 Si 400 / 8 keV Bragg range, 0.6–1.4 µrad, stands.
 
 **Class.** Correction from saved data; no solver change, no TT run.
+
+---
+
+## 2026-12-09 — Entry 93: two-beam TT with an acoustic wave is a two-level problem with a frequency-modulated detuning (derivation and dictionary)
+
+**Why.** A proposal for the paper's theory section reads the TraTT results as two-level (Rabi,
+Floquet, LZSM) physics. This entry derives the correspondence, states where it is exact, and
+checks every identity against the solver. Entry 94 tests the proposal's one quantitative claim.
+
+**1. General statement (any phase profile φ(ζ), any real or complex α, η).** Gauge
+D_h = e^{−iφ} B. The intensity is unchanged, |D_h| = |B|.
+
+    Laue   D0' = iπα B,   B' = iπα D0 + i(η + φ') B,      D0(0) = 1, B(0) = 0, read |B(1)|²
+    Bragg  D0' = iπα B,   B' = −iπα D0 − i(η − φ') B,     D0(0) = 1, B(1) = 0, read |B(0)/D0(0)|²
+           ρ = B/D0 = e^{iφ} R:  ρ' = −c − i(η + iκ − φ') ρ − c ρ²,  c = iπα + κ_h/2,  ρ(1) = 0
+
+(′ = d/dζ). This is exact; no expansion is involved. With ζ read as time, Laue is the
+initial-value problem of a two-level system whose upper level has detuning η + φ'(ζ). Its transfer
+matrix is unitary with |det| = 1, i.e. U(2), which is SU(2) once the trace is removed by a common phase.
+Bragg is a two-point problem whose transfer matrix keeps |D0|² − |B|². It is U(1,1), and SU(1,1)
+once the trace is removed. Hence sin² in Laue (rotation on the Bloch sphere) and tanh² in Bragg
+(boost on the hyperboloid) for a uniform layer.
+
+**2. The computed case.** φ = S A(t̃ − ζ) sin(q(ζ − t̃)), so φ' = Sq A cos(q(ζ − t̃)) − S A' sin(q(ζ − t̃)).
+For the step front (A = 1 for ζ < t̃, 0 beyond) the detuning is η + Sq cos(q(ζ − t̃)) on the
+filled depth and η beyond it. This is a two-level system with a sinusoidally modulated detuning,
+modulation amplitude Sq and frequency q, switched off at "time" ζ = t̃.
+
+| TraTT | two-level |
+|---|---|
+| depth ζ = z/L ∈ [0, 1] | time |
+| V = πα, α = L/Λ_P | coupling (half the resonant Rabi frequency, Ω_R = 2πα) |
+| η | static detuning of the upper level |
+| q = 2πα_ac (= ω in drive.py, non-dispersive wave) | drive (modulation) frequency |
+| S = h·u0 | modulation index (detuning amplitude Sq over frequency q) |
+| R = α/α_ac = Λ_ac/Λ_P | 2V/q: the high-frequency expansion parameter V/q = R/2 |
+| satellite n at η = nq | n-photon resonance (Floquet sideband p = −n) |
+| πα J_{−n}(S) | Bessel-dressed coupling of the n-photon resonance |
+| t̃ (front depth) | pulse length: the drive is on for ζ < t̃; and the drive phase at entry, −q t̃ |
+| ramp A(t̃ − ζ) | the pulse switches off over ζ ∈ (t̃ − rise, t̃) |
+| Laue D0(0) = 1, D_h(0) = 0 | start in the lower level; |D_h(1)|² = upper-level population at time 1 |
+| Bragg D_h(1) = 0 | two-point boundary; no time-ordered two-level analogue, a scattering problem |
+| χ0'' in Laue | common loss of both levels, gauged out |
+| complex α (Borrmann part, Laue) | complex, non-Hermitian coupling |
+| κ in Bragg (η → η + iκ) | complex detuning: decay of the upper level (not gaugeable, beams counter-propagate) |
+| κ_h in Bragg | coupling c = iπα + κ_h/2 in both equations |
+
+**Where real time enters (fact, from `cube.py` and `drive.py`).** Nowhere in the X-ray
+propagation: the model is stroboscopic, the strain is frozen during the X-ray transit, and there is
+no ∂/∂t of the X-ray field. The laboratory time t̃ enters only as two parameters of a static
+problem: the pulse length (front depth) and the drive phase q t̃ at the entrance surface. A
+"time-resolved" exact solution in this model is therefore a static-profile exact solution
+evaluated at each t̃. The photon-energy shift ±nΩ of a satellite is absent (drive.py says so).
+
+**3. Second-order shift in closed form (new here).** Entry 52's resonance shift
+δ* = −πα R B_n with B_n = Σ_{k≠0} J_{k−n}²/k has a closed form. From the sum rule
+Σ_j J_j(S)²/(j − ν) = −π J_ν(S) J_{−ν}(S)/sin(πν) [Newberger 1982, as quoted, to be confirmed in
+Entry 95] in the limit ν → −n:
+
+    B_n(S) = J_n(S) · n! (S/2)^{−n} Σ_{k=0}^{n−1} (S/2)^k J_k(S) / (k! (n − k)),   B_{−n} = −B_n,  B_0 = 0
+    B_1 = 2 J_0 J_1 / S,   B_2 = 4 J_2 (J_0/S² + J_1/S)
+
+So B_n vanishes at every zero of J_n. This is why B_1(j_11) = 0, the point Entry 53 left
+unexplained. B_1 also vanishes at the zeros of J_0.
+
+**4. Numerical checks** (`explore/nb/e93_two_level.py`, log `e93_two_level.log`, 28 s). The
+two-level systems were integrated independently: DOP853, rtol 1e-11, split at the front and ramp
+ends. They were compared with `tratt.core` (RK4, n_z = 40000) at random parameters: α 0.2–3,
+S 0–4, α_ac 1–8, t̃ 0.05–1.4, η within ±3q, step and 0.3 ramp, one complex α.
+
+| identity | cases | max deviation | tolerance stated before the run |
+|---|---|---|---|
+| Laue gauge: D_h = e^{−iφ(1)} B(1) | 10 (one with complex α) | 1.5e-8 | 1e-6 (RK4 level, Entry 42) |
+| Bragg gauge Riccati vs `solve_bragg` | 10 (4 with κ, κ_h) | 3.5e-10 | 1e-6 |
+| Bragg transfer matrix, R = −M21/M22 | 6 | 1.9e-10 | 1e-6 |
+| M†σ_zM = σ_z, \|det M\| = 1 (Bragg, U(1,1)) | 6 | 1.2e-11 | 1e-8 |
+| M†M = 1, \|det M\| = 1 (Laue, U(2)) | 5 | 7.4e-12 | 1e-8 |
+| B_n closed form vs direct sum, n = ±1…4 | 24 | 2.2e-16 | 1e-12 |
+| δ* = −παRB_n vs Entry 52 exact (α 1, α_ac 10) | 4 | −0.11962 / −0.11953, +0.01847 / +0.01856, −0.10712 / −0.10716, +0.01839 / +0.01841 | (Entry 52's own O(R³) residual) |
+
+**5. The proposal's table, row by row.**
+
+| proposal row | verdict | basis |
+|---|---|---|
+| satellite at η = nq = n-photon resonance | **exact** as a correspondence; the position nq is **leading order**: the resonance sits at nq + δ*, δ* = −παRB_n (second order), plus a higher-order shift where B_n = 0 (Entry 54) | §2, §3, Entry 52 |
+| coupling πα\|J_n(S)\| = dressed Rabi frequency; formation sin²(πα\|J_n\|t̃) = Rabi formula of a pulse of length t̃ | **leading order** (rotating-wave level) for the coupling and the law; "pulse of length t̃" is **exact** (step front = drive switched off at ζ = t̃) | §2; correction in Entry 94 |
+| Bessel zero = coherent destruction of tunnelling | **correct in kind, leading order**: the n-photon analogue of CDT (dressed coupling ∝ J_n; strict CDT is the n = 0 case) | §2 |
+| zero revival (P4) = Bloch–Siegert-type correction | **label wrong, physics right**: the revival is the third-order off-diagonal term −πα(R/2)²C_n; the Bloch–Siegert-type term is the second-order diagonal shift δ*. Both derived and verified in Entry 52 | Entries 45, 52 |
+| independent-satellite error ≈ 0.9R = second-order Magnus term | **wrong in kind (derivation)**: the second-order effective Hamiltonian is diagonal only (Entry 52), so at η = nq it changes I at O(R²); the O(R) error is first order, the boundary (kick) terms of the expansion. **Tested in Entry 94** | Entry 94 |
+| ramp follows the transit-averaged J_n = first-order average Hamiltonian | **exact at rotating-wave order**: at zero detuning the coupling is real, the generators at different depths commute, and the angles add (pulse-area theorem); this is Entry 5's own argument | Entry 5 |
+| overshoot on a ramp = non-adiabatic transition | **wrong**: there is no level crossing at η = nq. The Pendellösung overshoot is Rabi flopping past π/2; the ramp overshoot of Entry 15 is the pulse area of a non-monotonic J_n(S A) | Entries 5, 15 |
+| chirp plateau = Landau–Zener | **correct, leading order**: a linear chirp sweeps the n-photon resonance; Entry 38 already uses Γ = (παJ_n)²/κ | Entry 38 |
+| Laue sin² = SU(2), Bragg tanh² = SU(1,1) | **exact** (U(2) and U(1,1) with the trace; checked above) | §1, §4 |
+
+**Class.** Derivation plus numerical identity checks; no solver change. Facts: §1, §2, §4. New
+closed form: §3, checked numerically; the sum rule's citation is still to be confirmed. Inference:
+the row verdicts that cite Entry 94 until Entry 94 has run.
+
+---
+
+## 2026-12-09 — Entry 94: the leading correction to the formation law — pre-registered test of "0.9 R"
+
+**Where "0.9 R" comes from (fact).** Entry 26, `explore/make_regime_map.py`: Laue, n = 1,
+S = 1.5, step front, η = nq exactly, 121 values of t̃ in [0.0037, 1.0037]. The error measure is
+max_t̃ |I(nq, t̃) − sin²(πα_1 t̃)|; R (there x) = α/α_ac on geomspace(0.0125, 0.4, 7), and α_1 on
+geomspace(0.25, 4, 7). The result was "max error ≈ 0.9 x, no trend in α_1"; near-integer α_ac cells
+were lower (0.050 instead of ~0.18 at x = 0.22).
+
+**Derivation (before the run).** Write F = e^{i(φ + ηζ)}, so that D0' = iπα F b and
+b' = iπα F* D0 with D_h = e^{iηζ} b. At η = nq the filled-depth part is
+F = J_{−n} e^{inqt̃} + Σ_{p≠−n} J_p e^{−ipqt̃} e^{i(p+n)qζ}. Beyond the front it is F = e^{inqζ}. Keep the constant
+term (rotating wave, solved exactly: θ = πα|J_n|t̃) and treat the rest, which oscillates at
+(p + n)q or nq, to first order. Integrating by parts once, the first-order amplitude is a sum of
+boundary ("kick") terms at ζ = 0, t̃⁻, t̃⁺ and 1, of size πα/q = R/2. The remainder and the
+second-order terms are O(R²) in I at η = nq. The second-order effective Hamiltonian is the
+diagonal shift δ* only, and it enters I quadratically. Result:
+
+    I(nq, t̃) = sin²θ + (R/2) s_n sin 2θ · Φ_n(t̃) + O(R²),   s_n = sign J_{−n}(S),
+    Φ_n(t̃) = Σ_{p≠−n} J_p(S) sin((p+n)q t̃)/(p+n) − sin(nq(t̃ − 1))/n.
+
+The front kick drops out of I at this order (it is a real multiple of the rotating-wave phase).
+The entrance kick carries the acoustic phase. The last term is the off-resonant tail produced
+behind the front; for integer α_ac it becomes −sin(nq t̃)/n and partly cancels the p = 1 − n
+term. A hand estimate for n = 1, S = 1.5, integer α_ac gives max|Φ_1| ≈ 0.43, so the error is
+≈ 0.21 R, against Entry 26's low near-integer cell (0.050 at x = 0.22, i.e. 0.23 x).
+At a Bessel zero (θ = 0) the first order is the first Born term, I = (R/2)²|…|² (T4 below).
+
+**Pre-registered rule (written before the run; also in the script docstring).**
+- T1 coefficient: at R ≈ 0.0125, max_t̃ |I − sin²| / R from the exact solution is within 10 % of the
+  predicted max_t̃ |(1/2) s_n sin 2θ Φ_n| in every case.
+- T2 order: the residual max_t̃ |I − sin² − (R/2) s_n sin 2θ Φ_n| has a log-log slope ≥ 1.7 over
+  R ≈ 0.0125–0.05 in every case, and max_t̃ |I − sin²| has slope 1 ± 0.2. The proposal's reading
+  (second-order Magnus term) predicts slope ≈ 2 for the latter.
+- T3 Entry 26: on the Entry 26 grid (same α_ac and t̃ values, t̃ ≤ 1) the prediction is within 20 %
+  of the exact max error for every cell with x ≤ 0.04; the median of max error / x over the 49
+  cells is reported against "0.9".
+- T4 (reported separately): at S = j_{n1}, n = 1, 2, the exact I(nq, t̃) equals
+  (R/2)² |e^{inq(1−t̃)}/n − 1/n + A_n − Σ_{p≠−n} J_p e^{−i(p+n)qt̃}/(p+n)|², with A_n = Σ_{p≠−n} J_p/(p+n),
+  to 10 % in max_t̃ at R ≈ 0.0125 and 0.025 (Entry 25's ripple).
+- Pass = T1 and T2 and T3. A miss is reported as a miss.
+- Cases for T1, T2: n ∈ {1, 2}, S ∈ {1.5, 3.0}, α_n ∈ {0.5, 2}, α_ac = integer + f with
+  f ∈ {0, 0.3}, R near {0.0125, 0.025, 0.05}, 239 values of t̃ in (0, 1).
+- Exact solver: Floquet (exact for the uniform wave) on [0, t̃], then the closed-form 2×2 Laue
+  matrix on [t̃, 1]; spot checks against RK4 TT are printed first.
