@@ -6376,3 +6376,18 @@ not a constant. It depends on frac(nα_ac), S and n, and is smallest at integer 
 **Class.** Pre-registered test, rule failed as written (T1, T2), with T3 and T4 passing. The
 first-order formula and the envelope are new in this notebook. Whether they are new in the
 literature is Entry 95's question.
+
+**Second prediction, same entry: the Bessel-zero revival and the shifted zero from the
+two-level frame (rule written before the run).** In the gauge frame with D_h = e^{inqζ} b̂, the
+filled crystal is H(ζ) = [[0, V F], [V F*, δ]], with F = Σ_m f_m e^{imqζ}, f_m = J_{m−n} e^{−i(m−n)qt̃},
+V = πα, δ = η − nq. This is a single 2×2 periodically driven system. Its third-order van Vleck effective
+Hamiltonian (Eckardt & Anisimovas 2015 form, ψ' = iHψ so H → −H) is computed numerically from
+the commutator sums. This is a different basis and different formulas from Entry 52's
+Schrieffer–Wolff in the (a_k, b_m) Floquet space.
+- V0 (validation of the implementation, independent of TraTT): for a random 2×2 drive with
+  harmonics |m| ≤ 2, the error of the k-th order quasienergies against the exact monodromy falls
+  as ω^{−k}, slope within ±0.3 of k for k = 1, 2, 3.
+- V1: at S = j_{n1} (n = 0, 1, 2) and R = 0.02, 0.05, 0.1 (α_ac = 10), the van Vleck half-gap
+  min_δ is within 1 % of the exact Floquet half-gap (`e52_heff.exact`).
+- V2: the van Vleck zero S*_vV (off-diagonal = 0) satisfies |(S*_vV − j) / (S*_exact − j) − 1| ≤ 2 %
+  for R ≤ 0.1.
