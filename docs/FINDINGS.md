@@ -8,7 +8,7 @@ All results are calculations; no experiment has been compared. F numbers follow 
 ## Now (2026-12-30)
 
 - Question: While an acoustic wave enters a crystal, what does a time-resolved Bragg reflection measure of it, and how do the diffraction satellites form?
-- Answer: In calculations, to first order in the strain the time-Fourier weight is the strain spectrum times a kinematic factor times a closed-form crystal transfer function, which agrees with full Takagi-Taupin to 0.30% for a 0.9-cycle packet in Si 400. At larger strain satellite n forms like a slab of the filled depth, in a time that does not depend on the crystal thickness.
+- Answer: In calculations, to first order in the strain the time-Fourier weight is the strain spectrum times a kinematic factor times a closed-form crystal transfer function of the measurement window and the absorption, within 0.30% of full Takagi-Taupin at every window from 0.14 to 300 ns (0.9-cycle packet, Si 400). At larger strain satellite n forms like a slab of the filled depth, in a time that does not depend on the crystal thickness.
 - Not shown: No experiment has been compared. The crystal factor is a single-ray property: at Si 400 it needs a beam spread of about 0.03-0.4 µrad, and with an ordinary beam it does not appear.
 - Evidence: [research report](REPORT.md)
 
